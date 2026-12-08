@@ -3,6 +3,8 @@ const dotenv = require('dotenv');
 const cors = require('cors');
 const connectDB = require('./config/db');
 
+app.use('/api/chatbot', require('./routes/chatbotRoutes'));
+
 // Load environment variables
 dotenv.config();
 
