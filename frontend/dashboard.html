@@ -1,27 +1,162 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="EcoBite connects surplus food with communities in need."><title>Dashboard | EcoBite</title><link rel="stylesheet" href="styles.css"></head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EcoBite connects surplus food with communities in need.">
+  <title>Dashboard | EcoBite</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
 <body>
 <header class="site-header">
   <div class="container navbar">
     <a class="brand" href="index.html"><span class="brand-mark">♧</span> EcoBite</a>
     <nav class="nav-links" aria-label="Main navigation">
-      <a href="index.html">Home</a><a href="food.html">Find Food</a><a href="how-it-works.html">How It Works</a><a href="impact.html">Our Impact</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+      <a href="index.html">Home</a>
+      <a href="food.html">Find Food</a>
+      <a href="how-it-works.html">How It Works</a>
+      <a href="impact.html">Our Impact</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
     </nav>
-    <div class="nav-actions"><a class="btn btn-outline btn-small" href="login.html">Log in</a><a class="btn btn-primary btn-small" href="register.html">Join EcoBite ↗</a></div>
+    <div class="nav-actions">
+      <a class="btn btn-outline btn-small" href="food.html">Find Food</a>
+      <button id="logoutBtn" type="button" class="btn btn-primary btn-small">Log out</button>
+    </div>
   </div>
 </header>
 <main>
-<section class="page-hero"><div class="container"><h1>Your rescue dashboard</h1><p>A visual preview of the information an EcoBite member could see.</p></div></section>
-<section class="content-section"><div class="container dashboard-layout"><aside class="sidebar"><h3>Workspace menu</h3><a class="active" href="dashboard.html">Overview</a><a href="food.html">Browse food</a><a href="register.html">Profile setup</a><a href="impact.html">Impact reports</a><a href="contact.html">Help & support</a></aside><div class="dash-main"><h2>Good day, EcoBite member 👋</h2><p>Here is a sample overview of your food-rescue activity.</p><div class="dash-stats"><div class="dash-stat"><span>Donations listed</span><strong>12</strong><small class="muted">Sample data</small></div><div class="dash-stat"><span>Pickups completed</span><strong>08</strong><small class="muted">Sample data</small></div><div class="dash-stat"><span>Deliveries confirmed</span><strong>07</strong><small class="muted">Sample data</small></div></div><div class="card mb-20"><h3>Next steps</h3><p>Browse food listings, complete your profile, or learn how donation coordination is planned to work.</p><a class="btn btn-primary btn-small mt-24" href="food.html">Browse listings</a></div><h3 class="mb-20">Recent rescue activity</h3><div class="table-wrap"><table class="data-table"><thead><tr><th>Donation</th><th>Quantity</th><th>Status</th><th>Area</th></tr></thead><tbody><tr><td>Sandwich packs</td><td>25 packs</td><td><span class="pill">Delivered</span></td><td>Central</td></tr><tr><td>Meal boxes</td><td>18 meals</td><td><span class="pill">Picked up</span></td><td>Market district</td></tr><tr><td>Bakery assortment</td><td>30 items</td><td><span class="pill">Listed</span></td><td>West district</td></tr></tbody></table></div><p class="muted mt-24">All dashboard records are examples for UI demonstration only.</p></div></div></section>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Your rescue dashboard</h1>
+      <p>Manage surplus food donations, track claimed pickups, and coordinate directly with local partners.</p>
+    </div>
+  </section>
+  <section class="content-section">
+    <div class="container dashboard-layout">
+      <aside class="sidebar">
+        <h3>Workspace menu</h3>
+        <a class="active" href="dashboard.html">Overview</a>
+        <a href="food.html">Browse food</a>
+        <a href="impact.html">Impact reports</a>
+        <a href="contact.html">Help &amp; support</a>
+        <a id="sidebarLogoutBtn" href="#">Log out</a>
+      </aside>
+      <div class="dash-main">
+        <h2>Good day, <span id="userName">EcoBite member</span> 👋</h2>
+        <p id="userMeta">Loading your account details...</p>
+
+        <div class="dash-stats">
+          <div class="dash-stat">
+            <span id="stat1Label">Total activity</span>
+            <strong id="stat1Value">0</strong>
+            <small id="stat1Sub" class="muted">Live database count</small>
+          </div>
+          <div class="dash-stat">
+            <span id="stat2Label">Claimed items</span>
+            <strong id="stat2Value">0</strong>
+            <small id="stat2Sub" class="muted">Updated in real time</small>
+          </div>
+          <div class="dash-stat">
+            <span>Account role</span>
+            <strong id="userRole">-</strong>
+            <small id="userEmail" class="muted">Verified session</small>
+          </div>
+        </div>
+
+        <div id="dashboardMessage" class="notice mb-20" style="display:none;"></div>
+
+        <!-- Donor Section: Post New Food Listing -->
+        <div id="donorSection" class="card mb-20" style="display:none;">
+          <h3>Post surplus food</h3>
+          <p class="form-intro">Publish available food so verified local NGOs can claim and pick it up.</p>
+          <form id="postFoodForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="foodTitle">Food title</label>
+                <input id="foodTitle" type="text" placeholder="e.g., 15 Fresh Croissants and 2 Loaves of Bread" required>
+              </div>
+              <div class="field">
+                <label for="foodQuantity">Quantity</label>
+                <input id="foodQuantity" type="text" placeholder="e.g., Serves 15-17 people" required>
+              </div>
+              <div class="field full">
+                <label for="pickupLocation">Pickup location</label>
+                <input id="pickupLocation" type="text" placeholder="e.g., Panvel Station Road, Sector 17" required>
+              </div>
+              <div class="field full">
+                <label for="expiryTime">Best before / Expiry time</label>
+                <input id="expiryTime" type="datetime-local" required>
+              </div>
+            </div>
+            <button id="postFoodBtn" class="btn btn-primary mt-24" type="submit">Publish food listing</button>
+          </form>
+        </div>
+
+        <!-- NGO Section: Quick Action -->
+        <div id="ngoSection" class="card mb-20" style="display:none;">
+          <h3>Ready to claim surplus food</h3>
+          <p>Browse live donations from local businesses and claim pickups directly for your organization.</p>
+          <a class="btn btn-primary btn-small mt-24" href="food.html">Browse &amp; claim listings</a>
+        </div>
+
+        <h3 id="historyHeading" class="mb-20">Your activity history</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead id="historyTableHead">
+              <tr>
+                <th>Donation</th>
+                <th>Quantity</th>
+                <th>Status</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody">
+              <tr>
+                <td colspan="4">Loading your records...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
-<footer class="site-footer"><div class="container">
-  <div class="footer-grid">
-    <div><a class="brand footer-brand" href="index.html"><span class="brand-mark">♧</span> EcoBite</a><p class="footer-copy">Rescuing good food and connecting local communities, one pickup at a time.</p></div>
-    <div class="footer-col"><h3>Explore</h3><a href="food.html">Available food</a><a href="how-it-works.html">How it works</a><a href="impact.html">Our impact</a><a href="about.html">About EcoBite</a></div>
-    <div class="footer-col"><h3>Get involved</h3><a href="register.html">Donate food</a><a href="register.html">Become a volunteer</a><a href="register.html">Join as an NGO</a><a href="login.html">Member login</a></div>
-    <div class="footer-col"><h3>Support</h3><a href="contact.html">Contact us</a><a href="faq.html">FAQs</a><a href="contact.html">Report an issue</a></div>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand footer-brand" href="index.html"><span class="brand-mark">♧</span> EcoBite</a>
+        <p class="footer-copy">Rescuing good food and connecting local communities, one pickup at a time.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <a href="food.html">Available food</a>
+        <a href="how-it-works.html">How it works</a>
+        <a href="impact.html">Our impact</a>
+        <a href="about.html">About EcoBite</a>
+      </div>
+      <div class="footer-col">
+        <h3>Get involved</h3>
+        <a href="register.html">Donate food</a>
+        <a href="register.html">Become a volunteer</a>
+        <a href="register.html">Join as an NGO</a>
+        <a href="login.html">Member login</a>
+      </div>
+      <div class="footer-col">
+        <h3>Support</h3>
+        <a href="contact.html">Contact us</a>
+        <a href="faq.html">FAQs</a>
+        <a href="contact.html">Report an issue</a>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 EcoBite. Student project prototype.</span>
+      <span>Made with care for people and the planet 🌱</span>
+    </div>
   </div>
-  <div class="copyright"><span>© 2026 EcoBite. Student project prototype.</span><span>Made with care for people and the planet 🌱</span></div>
-</div></footer>
-</body></html>
+</footer>
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

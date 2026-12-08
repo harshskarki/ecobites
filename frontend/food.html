@@ -1,34 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="EcoBite connects surplus food with communities in need."><title>Find Food | EcoBite</title><link rel="stylesheet" href="styles.css"></head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EcoBite connects surplus food with communities in need.">
+  <title>Find Food | EcoBite</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
 <body>
 <header class="site-header">
   <div class="container navbar">
     <a class="brand" href="index.html"><span class="brand-mark">♧</span> EcoBite</a>
     <nav class="nav-links" aria-label="Main navigation">
-      <a href="index.html">Home</a><a href="food.html">Find Food</a><a href="how-it-works.html">How It Works</a><a href="impact.html">Our Impact</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+      <a href="index.html">Home</a>
+      <a href="food.html">Find Food</a>
+      <a href="how-it-works.html">How It Works</a>
+      <a href="impact.html">Our Impact</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
     </nav>
-    <div class="nav-actions"><a class="btn btn-outline btn-small" href="login.html">Log in</a><a class="btn btn-primary btn-small" href="register.html">Join EcoBite ↗</a></div>
+    <div id="navActions" class="nav-actions">
+      <a class="btn btn-outline btn-small" href="login.html">Log in</a>
+      <a class="btn btn-primary btn-small" href="register.html">Join EcoBite ↗</a>
+    </div>
   </div>
 </header>
 <main>
-<section class="page-hero"><div class="container"><div class="eyebrow">Local food rescue</div><h1>Find available food</h1><p>Explore sample surplus-food listings and see the information a recipient or volunteer would need to coordinate a pickup.</p></div></section>
-<section class="content-section"><div class="container"><div class="notice">Demo mode: these are example listings only. Search, claiming food, live maps and expiry timers are not connected in this HTML/CSS prototype.</div><div class="food-grid">
-<article class="card food-card"><div class="food-photo">🥪</div><div class="food-body"><div class="food-top"><h3>Fresh sandwich packs</h3><span class="pill">Vegetarian</span></div><div class="food-meta"><span>📦 25 packs</span><span>📍 Central area</span></div><p><strong>Pickup window:</strong> To be confirmed</p><p>Donor: Green Corner Café (sample)</p><a class="btn btn-primary mt-24" href="login.html">Sign in to coordinate</a></div></article>
-<article class="card food-card"><div class="food-photo">🍱</div><div class="food-body"><div class="food-top"><h3>Vegetarian meal boxes</h3><span class="pill">Meals</span></div><div class="food-meta"><span>📦 18 meals</span><span>📍 Market district</span></div><p><strong>Pickup window:</strong> To be confirmed</p><p>Donor: Daily Harvest Kitchen (sample)</p><a class="btn btn-primary mt-24" href="login.html">Sign in to coordinate</a></div></article>
-<article class="card food-card"><div class="food-photo">🍞</div><div class="food-body"><div class="food-top"><h3>Bakery assortment</h3><span class="pill">Bakery</span></div><div class="food-meta"><span>📦 30 items</span><span>📍 West district</span></div><p><strong>Pickup window:</strong> To be confirmed</p><p>Donor: Sunrise Bakehouse (sample)</p><a class="btn btn-primary mt-24" href="login.html">Sign in to coordinate</a></div></article>
-<article class="card food-card"><div class="food-photo">🍎</div><div class="food-body"><div class="food-top"><h3>Fresh fruit boxes</h3><span class="pill">Produce</span></div><div class="food-meta"><span>📦 12 boxes</span><span>📍 North neighbourhood</span></div><p><strong>Pickup window:</strong> To be confirmed</p><p>Donor: Local Fresh Market (sample)</p><a class="btn btn-primary mt-24" href="login.html">Sign in to coordinate</a></div></article>
-<article class="card food-card"><div class="food-photo">🥘</div><div class="food-body"><div class="food-top"><h3>Prepared rice meals</h3><span class="pill">Cooked food</span></div><div class="food-meta"><span>📦 20 servings</span><span>📍 East district</span></div><p><strong>Pickup window:</strong> To be confirmed</p><p>Donor: Community Tiffin Hub (sample)</p><a class="btn btn-primary mt-24" href="login.html">Sign in to coordinate</a></div></article>
-<article class="card food-card"><div class="food-photo">🥛</div><div class="food-body"><div class="food-top"><h3>Sealed dairy packs</h3><span class="pill">Packaged</span></div><div class="food-meta"><span>📦 15 packs</span><span>📍 South neighbourhood</span></div><p><strong>Pickup window:</strong> To be confirmed</p><p>Donor: Neighbourhood Grocer (sample)</p><a class="btn btn-primary mt-24" href="login.html">Sign in to coordinate</a></div></article>
-</div></div></section>
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow">Local food rescue</div>
+      <h1>Find available food</h1>
+      <p>Browse live surplus-food listings posted by local businesses and claim pickups for your organization.</p>
+    </div>
+  </section>
+  <section class="content-section">
+    <div class="container">
+      <div id="foodMessage" class="notice mb-20" style="display:none;"></div>
+      <div id="foodList" class="food-grid">
+        <p>Loading available food listings...</p>
+      </div>
+    </div>
+  </section>
 </main>
-<footer class="site-footer"><div class="container">
-  <div class="footer-grid">
-    <div><a class="brand footer-brand" href="index.html"><span class="brand-mark">♧</span> EcoBite</a><p class="footer-copy">Rescuing good food and connecting local communities, one pickup at a time.</p></div>
-    <div class="footer-col"><h3>Explore</h3><a href="food.html">Available food</a><a href="how-it-works.html">How it works</a><a href="impact.html">Our impact</a><a href="about.html">About EcoBite</a></div>
-    <div class="footer-col"><h3>Get involved</h3><a href="register.html">Donate food</a><a href="register.html">Become a volunteer</a><a href="register.html">Join as an NGO</a><a href="login.html">Member login</a></div>
-    <div class="footer-col"><h3>Support</h3><a href="contact.html">Contact us</a><a href="faq.html">FAQs</a><a href="contact.html">Report an issue</a></div>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand footer-brand" href="index.html"><span class="brand-mark">♧</span> EcoBite</a>
+        <p class="footer-copy">Rescuing good food and connecting local communities, one pickup at a time.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <a href="food.html">Available food</a>
+        <a href="how-it-works.html">How it works</a>
+        <a href="impact.html">Our impact</a>
+        <a href="about.html">About EcoBite</a>
+      </div>
+      <div class="footer-col">
+        <h3>Get involved</h3>
+        <a href="register.html">Donate food</a>
+        <a href="register.html">Become a volunteer</a>
+        <a href="register.html">Join as an NGO</a>
+        <a href="login.html">Member login</a>
+      </div>
+      <div class="footer-col">
+        <h3>Support</h3>
+        <a href="contact.html">Contact us</a>
+        <a href="faq.html">FAQs</a>
+        <a href="contact.html">Report an issue</a>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 EcoBite. Student project prototype.</span>
+      <span>Made with care for people and the planet 🌱</span>
+    </div>
   </div>
-  <div class="copyright"><span>© 2026 EcoBite. Student project prototype.</span><span>Made with care for people and the planet 🌱</span></div>
-</div></footer>
-</body></html>
+</footer>
+<script src="js/api.js"></script>
+<script src="js/food.js"></script>
+</body>
+</html>
