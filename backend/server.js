@@ -18,6 +18,7 @@ app.use(express.json()); // Allows the server to accept JSON data in the body
 // --- ROUTE CONNECTIONS ---
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/food', require('./routes/foodRoutes')); // ⬅️ ADDED THIS NEW LINE
+app.use('/api/chatbot', require('./routes/chatbotRoutes'));
 // -------------------------
 
 // Basic route to test the server

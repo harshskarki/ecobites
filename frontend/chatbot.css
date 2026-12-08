@@ -1,0 +1,144 @@
+
+/* Floating chatbot button */
+#ecobite-chat-button {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 62px;
+    height: 62px;
+    border: none;
+    border-radius: 50%;
+    background: #238636;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+    z-index: 9999;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* Chat window */
+#ecobite-chat-window {
+    position: fixed;
+    bottom: 100px;
+    right: 25px;
+    width: 350px;
+    height: 480px;
+    max-height: calc(100vh - 130px);
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.2);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 9999;
+    font-family: Arial, sans-serif;
+}
+
+#ecobite-chat-window.open {
+    display: flex;
+}
+
+/* Header */
+.ecobite-chat-header {
+    background: #238636;
+    color: white;
+    padding: 17px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ecobite-chat-header h3 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.ecobite-chat-header p {
+    margin: 4px 0 0;
+    font-size: 12px;
+}
+
+#ecobite-chat-close {
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* Messages */
+#ecobite-chat-messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background: #f7f9f7;
+}
+
+.ecobite-message {
+    padding: 11px 13px;
+    margin-bottom: 10px;
+    max-width: 85%;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.ecobite-bot {
+    background: #e7f3e8;
+    color: #23432a;
+    margin-right: auto;
+}
+
+.ecobite-user {
+    background: #238636;
+    color: white;
+    margin-left: auto;
+}
+
+/* Input */
+.ecobite-chat-input {
+    display: flex;
+    padding: 12px;
+    gap: 8px;
+    border-top: 1px solid #eee;
+}
+
+#ecobite-chat-text {
+    flex: 1;
+    min-width: 0;
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    outline: none;
+}
+
+#ecobite-chat-send {
+    background: #238636;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+}
+
+#ecobite-chat-send:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    #ecobite-chat-window {
+        width: calc(100vw - 30px);
+        right: 15px;
+        bottom: 90px;
+        height: min(480px, calc(100vh - 115px));
+    }
+
+    #ecobite-chat-button {
+        right: 18px;
+        bottom: 18px;
+    }
+}
