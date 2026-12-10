@@ -8,11 +8,11 @@ connectDB();
 
 const app = express();
 
-// Middleware (must come before routes)
+// Middleware
 app.use(cors());
 app.use(express.json());
 
-// Test route
+// Health check route
 app.get('/', (req, res) => {
   res.send('EcoBite API is running...');
 });
@@ -22,8 +22,12 @@ app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/food', require('./routes/foodRoutes'));
 app.use('/api/chatbot', require('./routes/chatbotRoutes'));
 
-const PORT = process.env.PORT || 5000;
+// Run local server only outside Vercel serverless runtime
+if (!process.env.VERCEL) {
+  const PORT = process.env.PORT || 5000;
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+}
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+module.exports = app;
