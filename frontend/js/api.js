@@ -1,4 +1,10 @@
-const API_BASE_URL = "http://localhost:5000/api";
+const isLocal =
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1";
+
+const API_BASE_URL = isLocal
+  ? "http://localhost:5000/api"
+  : "https://ecobites-chi.vercel.app/api";
 
 // Get saved authentication token
 function getToken() {
@@ -54,7 +60,6 @@ async function apiRequest(endpoint, options = {}) {
     const data = await response.json().catch(() => ({}));
 
     if (response.status === 401) {
-      // Token missing or expired
       localStorage.removeItem("token");
       localStorage.removeItem("role");
       localStorage.removeItem("user");
@@ -73,6 +78,8 @@ async function apiRequest(endpoint, options = {}) {
 
 // Reusable API methods
 const EcoBiteAPI = {
+  baseUrl: API_BASE_URL,
+
   get: (endpoint) => apiRequest(endpoint, { method: "GET" }),
 
   post: (endpoint, body) =>

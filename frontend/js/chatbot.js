@@ -1,8 +1,15 @@
-
 document.addEventListener("DOMContentLoaded", () => {
 
     // Prevent duplicate chatbot widgets
     if (document.getElementById("ecobite-chat-button")) return;
+
+    const isChatbotLocal =
+        window.location.hostname === "localhost" ||
+        window.location.hostname === "127.0.0.1";
+
+    const CHATBOT_API_URL = isChatbotLocal
+        ? "http://localhost:5000/api/chatbot"
+        : "https://ecobites-chi.vercel.app/api/chatbot";
 
     const widget = document.createElement("div");
 
@@ -125,23 +132,21 @@ document.addEventListener("DOMContentLoaded", () => {
         loading.className = "ecobite-message ecobite-bot";
         loading.textContent = "EcoBite is typing...";
         messages.appendChild(loading);
+        messages.scrollTop = messages.scrollHeight;
 
         try {
-            const response = await fetch(
-                "http://localhost:5000/api/chatbot",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        message,
-                        history
-                    })
-                }
-            );
+            const response = await fetch(CHATBOT_API_URL, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    message,
+                    history
+                })
+            });
 
-            const data = await response.json();
+            const data = await response.json().catch(() => ({}));
 
             loading.remove();
 
